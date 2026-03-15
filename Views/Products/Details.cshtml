@@ -1,0 +1,28 @@
+@model KidsStore.Models.Product
+
+<div class="container mt-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-info text-white">
+<h3>Product Details</h3>
+</div>
+
+<div class="card-body">
+
+<h4>@Model.Name</h4>
+<img src="@Model.ImageUrl" style="width:200px"/>
+<p>
+<strong>Description:</strong> @Model.Description
+</p>
+
+<p>
+<strong>Price:</strong> $@Model.Price
+</p>
+
+<a class="btn btn-primary" href="/Products/Edit/@Model.Id">Edit</a>
+<a class="btn btn-secondary" href="/Products">Back</a>
+
+</div>
+</div>
+</div>

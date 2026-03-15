@@ -1,0 +1,76 @@
+@model KidsStore.Models.Product 
+@* this define the model used in this view
+   Razor will bind the Product object with the form fields
+   doc: https://learn.microsoft.com/aspnet/core/mvc/views/overview *@
+
+<div class="container mt-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+    <h3>Add New Product</h3>
+</div>
+
+<div class="card-body">
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+@* asp-action is a Tag Helper from asp.net
+   it connect this form with the Create action in controller
+   doc: https://learn.microsoft.com/aspnet/core/mvc/views/tag-helpers/builtin-th/anchor-tag-helper *@
+
+    <div class="mb-3">
+<label class="form-label">Product Image</label>
+<input type="file" name="imageFile" class="form-control"/>
+@* normal html input but used to send file to controller using IFormFile *@
+</div>
+
+<div class="mb-3">
+<label>Name</label>
+
+<input asp-for="Name" class="form-control"/>
+@* asp-for bind this input with the Name property of the model
+   asp.net mvc generate the correct name and id automatic
+   doc: https://learn.microsoft.com/aspnet/core/mvc/views/working-with-forms *@
+
+<span asp-validation-for="Name" class="text-danger"></span>
+@* show validation message if the model validation fail *@
+</div>
+
+<div class="mb-3">
+<label>Description</label>
+
+<input asp-for="Description" class="form-control"/>
+@* binding input with model property Description *@
+
+<span asp-validation-for="Description" class="text-danger"></span>
+@* show validation error from model *@
+</div>
+
+<div class="mb-3">
+<label>Price</label>
+
+<input asp-for="Price" class="form-control"/>
+@* bind price input with model property *@
+
+<span asp-validation-for="Price" class="text-danger"></span>
+@* show error if validation not pass *@
+</div>
+
+<button class="btn btn-success">Save Product</button>
+
+<a class="btn btn-secondary" href="/Products">Cancel</a>
+@* normal link to return to product list *@
+
+</form>
+
+@section Scripts {
+@* Razor section used to inject scripts in layout *@
+
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @* load jquery validation scripts from asp.net template
+       this enable client side validation *@
+}
+
+</div>
+</div>
+</div>
